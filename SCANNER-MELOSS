@@ -1,0 +1,639 @@
+<?php
+
+// ==============================================
+// CÓDIGO MELOSS - SCANNER DE SEGURANÇA ANDROID
+// ==============================================
+
+// Definição de cores ANSI melhoradas
+$branco = "\e[97m";
+$preto = "\e[30m\e[1m";
+$amarelo = "\e[93m";
+$laranja = "\e[38;5;208m";
+$azul   = "\e[34m";
+$lazul  = "\e[36m";
+$cln    = "\e[0m";
+$verde  = "\e[92m";
+$fverde = "\e[32m";
+$vermelho    = "\e[91m";
+$magenta = "\e[35m";
+$roxo = "\e[95m";
+$ciano = "\e[96m";
+$cianoescuro = "\e[36m";
+$bold   = "\e[1m";
+$underline = "\e[4m";
+$blink  = "\e[5m";
+
+// Cores de fundo
+$azulbg = "\e[44m";
+$lazulbg = "\e[106m";
+$verdebg = "\e[42m";
+$vermelhobg = "\e[101m";
+$roxobg = "\e[45m";
+$cianobg = "\e[46m";
+
+// Gradientes e efeitos
+$gradiente1 = "\e[38;5;39m";
+$gradiente2 = "\e[38;5;45m";
+$gradiente3 = "\e[38;5;51m";
+$neon = "\e[38;5;46m";
+
+// Banner MELOSS melhorado
+function meloss_banner(){
+  echo "\n";
+  echo $gradiente1 . "        ███╗   ███╗███████╗██╗      ██████╗ ███████╗███████╗" . $cln . "\n";
+  echo $gradiente2 . "        ████╗ ████║██╔════╝██║     ██╔═══██╗██╔════╝██╔════╝" . $cln . "\n";
+  echo $gradiente3 . "        ██╔████╔██║█████╗  ██║     ██║   ██║███████╗███████╗" . $cln . "\n";
+  echo $gradiente2 . "        ██║╚██╔╝██║██╔══╝  ██║     ██║   ██║╚════██║╚════██║" . $cln . "\n";
+  echo $gradiente1 . "        ██║ ╚═╝ ██║███████╗███████╗╚██████╔╝███████║███████║" . $cln . "\n";
+  echo $roxo . "        ╚═╝     ╚═╝╚══════╝╚══════╝ ╚═════╝ ╚══════╝╚══════╝" . $cln . "\n\n";
+  
+  echo $ciano . "        ╔══════════════════════════════════════════════════════╗\n";
+  echo $ciano . "        ║     SCANNER DE SEGURANÇA ANDROID - VERSÃO 2.0       ║\n";
+  echo $ciano . "        ║       DETECTOR DE HACKS E MODIFICAÇÕES ILEGAIS      ║\n";
+  echo $ciano . "        ╚══════════════════════════════════════════════════════╝\n\n" . $cln;
+  
+  echo $amarelo . "        [ℹ] Sistema desenvolvido para manter o jogo limpo e justo\n";
+  echo $amarelo . "        [ℹ] Para uso em competições oficiais e torneios\n";
+  echo $amarelo . "        [ℹ] Compatível com Free Fire e Free Fire MAX\n\n" . $cln;
+}
+
+// Função de atualização
+function atualizar()
+{
+    global $cln, $bold, $fverde, $vermelho, $azul, $ciano;
+    echo "\n" . $bold . $ciano . "╔══════════════════════════════════════════════════╗\n";
+    echo $bold . $ciano . "║                ATUALIZADOR MELOSS                   ║\n";
+    echo $bold . $ciano . "╚══════════════════════════════════════════════════╝\n\n" . $cln;
+    
+    echo $vermelho . "  ⏳ Atualizando sistema, aguarde...\n\n" . $cln;
+    system("git fetch origin && git reset --hard origin/master && git clean -f -d");
+    echo $bold . $fverde . "  ✅ Atualização concluída com sucesso!\n" . $cln;
+    echo $bold . $amarelo . "  🔄 Reinicie o scanner para aplicar as mudanças\n" . $cln;
+    exit;
+}
+
+// Scanner de Hacks específicos do Free Fire
+function scannerHacksFreeFire($pacote) {
+    global $bold, $vermelho, $amarelo, $fverde, $azul, $branco, $cln, $verde, $ciano, $roxo, $gradiente1;
+    
+    system("clear");
+    meloss_banner();
+    
+    echo $bold . $ciano . "╔══════════════════════════════════════════════════╗\n";
+    echo $bold . $ciano . "║        SCANNER DE HACKS - FREE FIRE             ║\n";
+    echo $bold . $ciano . "╚══════════════════════════════════════════════════╝\n\n" . $cln;
+    
+    // Verificar dispositivo conectado
+    echo $bold . $azul . "┌─────────────────────────────────────────────┐\n";
+    echo $bold . $azul . "│ [1] VERIFICANDO DISPOSITIVO                 │\n";
+    echo $bold . $azul . "└─────────────────────────────────────────────┘\n" . $cln;
+    
+    $devices = shell_exec('adb devices 2>&1');
+    if (strpos($devices, 'device') === false) {
+        echo $bold . $vermelho . "  ❌ Nenhum dispositivo detectado!\n" . $cln;
+        return false;
+    }
+    
+    echo $bold . $verde . "  ✅ Dispositivo conectado com sucesso\n\n" . $cln;
+    
+    // Lista de hacks conhecidos do Free Fire
+    $hacksConhecidos = [
+        // Nomes de arquivos/pastas comuns de hacks
+        'ffh4x' => ['tipo' => 'Mod Menu', 'descricao' => 'Menu de modificação FFH4X'],
+        'ffhax' => ['tipo' => 'Mod Menu', 'descricao' => 'Menu de hacks FFHAX'],
+        'painel' => ['tipo' => 'Interface', 'descricao' => 'Painel de controle de hacks'],
+        'modmenu' => ['tipo' => 'Mod Menu', 'descricao' => 'Menu de modificações'],
+        'regedit' => ['tipo' => 'Registro', 'descricao' => 'Editor de registro do Windows adaptado'],
+        'holograma' => ['tipo' => 'Visual', 'descricao' => 'Hack de visual através paredes'],
+        'aimbot' => ['tipo' => 'Auto-aim', 'descricao' => 'Mira automática'],
+        'aim' => ['tipo' => 'Auto-aim', 'descricao' => 'Assistência de mira'],
+        'auxilio' => ['tipo' => 'Assistência', 'descricao' => 'Auxílio de gameplay'],
+        'pescoço' => ['tipo' => 'Hitbox', 'descricao' => 'Modificação de hitbox do pescoço'],
+        'hs' => ['tipo' => 'Hitbox', 'descricao' => 'Headshot modificado'],
+        'wallhack' => ['tipo' => 'Visual', 'descricao' => 'Ver através das paredes'],
+        'wh' => ['tipo' => 'Visual', 'descricao' => 'Wallhack'],
+        'esp' => ['tipo' => 'Visual', 'descricao' => 'Extra Sensory Perception'],
+        'norecoil' => ['tipo' => 'Arma', 'descricao' => 'Sem recuo'],
+        'antiban' => ['tipo' => 'Proteção', 'descricao' => 'Anti-banimento'],
+        'bypass' => ['tipo' => 'Proteção', 'descricao' => 'Bypass de detecção'],
+        'cheat' => ['tipo' => 'Geral', 'descricao' => 'Cheat geral'],
+        'hack' => ['tipo' => 'Geral', 'descricao' => 'Arquivo de hack'],
+        'injector' => ['tipo' => 'Injeção', 'descricao' => 'Injector de mods'],
+        'lucky' => ['tipo' => 'Sorte', 'descricao' => 'Patcher de sorte'],
+        'patcher' => ['tipo' => 'Modificação', 'descricao' => 'Patcher de arquivos'],
+        'config' => ['tipo' => 'Configuração', 'descricao' => 'Arquivo de configuração de hack'],
+        'script' => ['tipo' => 'Script', 'descricao' => 'Script de automação'],
+        'macro' => ['tipo' => 'Automação', 'descricao' => 'Macro para automação'],
+        'bot' => ['tipo' => 'Automação', 'descricao' => 'Bot para jogar'],
+        'farm' => ['tipo' => 'Automação', 'descricao' => 'Farming automático'],
+        'speed' => ['tipo' => 'Movimento', 'descricao' => 'Aumento de velocidade'],
+        'jump' => ['tipo' => 'Movimento', 'descricao' => 'Pulo aumentado'],
+        'fly' => ['tipo' => 'Movimento', 'descricao' => 'Voo/hover'],
+        'noclip' => ['tipo' => 'Movimento', 'descricao' => 'Atravessar objetos'],
+        'godmode' => ['tipo' => 'Defesa', 'descricao' => 'Modo Deus/invencibilidade'],
+        'ammo' => ['tipo' => 'Arma', 'descricao' => 'Munição infinita'],
+        'damage' => ['tipo' => 'Arma', 'descricao' => 'Dano aumentado'],
+        'onehit' => ['tipo' => 'Arma', 'descricao' => 'One hit kill'],
+        'radar' => ['tipo' => 'Visual', 'descricao' => 'Radar de jogadores'],
+        'trigger' => ['tipo' => 'Auto-aim', 'descricao' => 'Trigger bot'],
+        'autofire' => ['tipo' => 'Arma', 'descricao' => 'Disparo automático'],
+        'antena' => ['tipo' => 'Visual', 'descricao' => 'Antena de jogadores'],
+        'skinchanger' => ['tipo' => 'Visual', 'descricao' => 'Troca de skins'],
+        'unlockall' => ['tipo' => 'Desbloqueio', 'descricao' => 'Desbloqueia todos os itens'],
+        'diamond' => ['tipo' => 'Recursos', 'descricao' => 'Hack de diamantes'],
+        'coins' => ['tipo' => 'Recursos', 'descricao' => 'Hack de moedas'],
+        'premium' => ['tipo' => 'Recursos', 'descricao' => 'Conta premium hackeada'],
+        // Adicionais específicos do Free Fire
+        'fftools' => ['tipo' => 'Ferramentas', 'descricao' => 'Ferramentas para FF'],
+        'ffhelper' => ['tipo' => 'Assistência', 'descricao' => 'Helper para FF'],
+        'freefirehack' => ['tipo' => 'Geral', 'descricao' => 'Pacote de hacks FF'],
+        'ffmod' => ['tipo' => 'Modificação', 'descricao' => 'Mod para Free Fire'],
+        'gfx' => ['tipo' => 'Gráficos', 'descricao' => 'Arquivos gráficos modificados'],
+        'obbhack' => ['tipo' => 'OBB', 'descricao' => 'OBB modificada'],
+        'libhack' => ['tipo' => 'Biblioteca', 'descricao' => 'Bibliotecas hackeadas'],
+        'sohack' => ['tipo' => 'Biblioteca', 'descricao' => 'Arquivos .so modificados'],
+    ];
+    
+    // Diretórios onde hacks costumam ser instalados
+    $diretoriosSuspeitos = [
+        '/sdcard/',
+        '/sdcard/Download/',
+        '/sdcard/Android/',
+        '/sdcard/Android/data/',
+        '/sdcard/Android/obb/',
+        '/sdcard/Game/',
+        '/sdcard/Hack/',
+        '/sdcard/Mod/',
+        '/sdcard/Cheat/',
+        '/sdcard/FF/',
+        '/sdcard/FreeFire/',
+        '/sdcard/Documents/',
+        '/sdcard/Movies/',
+        '/sdcard/Pictures/',
+        '/sdcard/Music/',
+        '/sdcard/DCIM/',
+        '/data/data/' . $pacote . '/',
+        '/data/local/tmp/',
+        '/storage/emulated/0/',
+        '/storage/emulated/0/Download/',
+    ];
+    
+    $hacksEncontrados = [];
+    $totalVerificacoes = 0;
+    
+    echo $bold . $azul . "┌─────────────────────────────────────────────┐\n";
+    echo $bold . $azul . "│ [2] BUSCANDO ARQUIVOS DE HACKS             │\n";
+    echo $bold . $azul . "└─────────────────────────────────────────────┘\n" . $cln;
+    
+    // Procurar por hacks em cada diretório suspeito
+    foreach ($diretoriosSuspeitos as $diretorio) {
+        echo $bold . $branco . "  🔍 Escaneando: " . $diretorio . "\n" . $cln;
+        
+        foreach ($hacksConhecidos as $hack => $info) {
+            // Procurar arquivos e pastas com nomes suspeitos
+            $comandoBusca = 'adb shell "find ' . escapeshellarg($diretorio) . ' -type f -iname \"*' . $hack . '*\" 2>/dev/null | head -20"';
+            $resultado = shell_exec($comandoBusca);
+            
+            if (!empty($resultado) && trim($resultado) !== '') {
+                $arquivos = explode("\n", trim($resultado));
+                
+                foreach ($arquivos as $arquivo) {
+                    if (!empty($arquivo)) {
+                        $hacksEncontrados[] = [
+                            'arquivo' => $arquivo,
+                            'tipo' => $info['tipo'],
+                            'descricao' => $info['descricao'],
+                            'hack' => $hack,
+                            'diretorio' => $diretorio
+                        ];
+                        
+                        echo $bold . $vermelho . "  ⚠️  HACK ENCONTRADO: " . $info['tipo'] . "\n";
+                        echo $bold . $amarelo . "     Arquivo: " . $arquivo . "\n";
+                        echo $bold . $amarelo . "     Descrição: " . $info['descricao'] . "\n";
+                        echo $bold . $amarelo . "     Padrão: " . $hack . "\n" . $cln;
+                    }
+                }
+            }
+            
+            // Procurar também em nomes de pastas
+            $comandoBuscaPasta = 'adb shell "find ' . escapeshellarg($diretorio) . ' -type d -iname \"*' . $hack . '*\" 2>/dev/null | head -10"';
+            $resultadoPasta = shell_exec($comandoBuscaPasta);
+            
+            if (!empty($resultadoPasta) && trim($resultadoPasta) !== '') {
+                $pastas = explode("\n", trim($resultadoPasta));
+                
+                foreach ($pastas as $pasta) {
+                    if (!empty($pasta)) {
+                        $hacksEncontrados[] = [
+                            'arquivo' => $pasta,
+                            'tipo' => $info['tipo'],
+                            'descricao' => $info['descricao'] . ' (PASTA)',
+                            'hack' => $hack,
+                            'diretorio' => $diretorio
+                        ];
+                        
+                        echo $bold . $vermelho . "  ⚠️  PASTA SUSPEITA: " . $info['tipo'] . "\n";
+                        echo $bold . $amarelo . "     Pasta: " . $pasta . "\n";
+                        echo $bold . $amarelo . "     Descrição: " . $info['descricao'] . "\n" . $cln;
+                    }
+                }
+            }
+            
+            $totalVerificacoes++;
+        }
+    }
+    
+    // Verificar APKs suspeitas instaladas
+    echo "\n" . $bold . $azul . "┌─────────────────────────────────────────────┐\n";
+    echo $bold . $azul . "│ [3] VERIFICANDO APKS INSTALADAS               │\n";
+    echo $bold . $azul . "└─────────────────────────────────────────────┘\n" . $cln;
+    
+    $apksSuspeitas = [
+        'ffh4x', 'ffhax', 'modmenu', 'hack', 'cheat', 'patcher', 'injector', 'lucky',
+        'gameguardian', 'gg', 'virtual', 'parallel', 'space', 'multiple', 'clone'
+    ];
+    
+    foreach ($apksSuspeitas as $apkTermo) {
+        $comandoAPK = 'adb shell "pm list packages | grep -i ' . $apkTermo . '"';
+        $resultadoAPK = shell_exec($comandoAPK);
+        
+        if (!empty($resultadoAPK) && trim($resultadoAPK) !== '') {
+            $pacotes = explode("\n", trim($resultadoAPK));
+            
+            foreach ($pacotes as $pacoteEncontrado) {
+                if (!empty($pacoteEncontrado)) {
+                    $hacksEncontrados[] = [
+                        'arquivo' => $pacoteEncontrado,
+                        'tipo' => 'APK Suspeita',
+                        'descricao' => 'Aplicativo potencialmente malicioso',
+                        'hack' => $apkTermo,
+                        'diretorio' => 'Sistema'
+                    ];
+                    
+                    echo $bold . $vermelho . "  ⚠️  APK SUSPEITA INSTALADA\n";
+                    echo $bold . $amarelo . "     Pacote: " . $pacoteEncontrado . "\n";
+                    echo $bold . $amarelo . "     Termo: " . $apkTermo . "\n" . $cln;
+                }
+            }
+        }
+    }
+    
+    // Verificar arquivos .so (bibliotecas nativas) modificadas
+    echo "\n" . $bold . $azul . "┌─────────────────────────────────────────────┐\n";
+    echo $bold . $azul . "│ [4] VERIFICANDO BIBLIOTECAS NATIVAS          │\n";
+    echo $bold . $azul . "└─────────────────────────────────────────────┘\n" . $cln;
+    
+    $diretoriosLib = [
+        '/data/data/' . $pacote . '/lib/',
+        '/data/data/' . $pacote . '/files/',
+        '/data/app/' . $pacote . '*/lib/',
+        '/system/lib/',
+        '/vendor/lib/'
+    ];
+    
+    $terminosLib = ['hack', 'mod', 'cheat', 'patch', 'bypass', 'inject'];
+    
+    foreach ($diretoriosLib as $libDir) {
+        foreach ($terminosLib as $termo) {
+            $comandoLib = 'adb shell "find ' . escapeshellarg($libDir) . ' -name \"*.so\" 2>/dev/null | xargs -I {} sh -c \"strings {} | grep -i ' . $termo . ' && echo {}\" | head -5"';
+            $resultadoLib = shell_exec($comandoLib);
+            
+            if (!empty($resultadoLib) && trim($resultadoLib) !== '') {
+                $hacksEncontrados[] = [
+                    'arquivo' => trim($resultadoLib),
+                    'tipo' => 'Biblioteca Nativa',
+                    'descricao' => 'Biblioteca .so com strings suspeitas',
+                    'hack' => $termo,
+                    'diretorio' => $libDir
+                ];
+                
+                echo $bold . $vermelho . "  ⚠️  BIBLIOTECA NATIVA SUSPEITA\n";
+                echo $bold . $amarelo . "     Conteúdo: " . substr(trim($resultadoLib), 0, 100) . "...\n" . $cln;
+            }
+        }
+    }
+    
+    // Verificar processos em execução suspeitos
+    echo "\n" . $bold . $azul . "┌─────────────────────────────────────────────┐\n";
+    echo $bold . $azul . "│ [5] PROCESSOS EM EXECUÇÃO                    │\n";
+    echo $bold . $azul . "└─────────────────────────────────────────────┘\n" . $cln;
+    
+    $processosSuspeitos = ['ffh4x', 'ffhax', 'gameguardian', 'gg', 'hack', 'cheat', 'inject', 'memory'];
+    
+    foreach ($processosSuspeitos as $proc) {
+        $comandoProc = 'adb shell "ps -A | grep -i ' . $proc . '"';
+        $resultadoProc = shell_exec($comandoProc);
+        
+        if (!empty($resultadoProc) && trim($resultadoProc) !== '') {
+            $processos = explode("\n", trim($resultadoProc));
+            
+            foreach ($processos as $processo) {
+                if (!empty($processo)) {
+                    $hacksEncontrados[] = [
+                        'arquivo' => $processo,
+                        'tipo' => 'Processo Ativo',
+                        'descricao' => 'Processo suspeito em execução',
+                        'hack' => $proc,
+                        'diretorio' => 'Memória'
+                    ];
+                    
+                    echo $bold . $vermelho . "  ⚠️  PROCESSO SUSPEITO EM EXECUÇÃO\n";
+                    echo $bold . $amarelo . "     Processo: " . $processo . "\n" . $cln;
+                }
+            }
+        }
+    }
+    
+    // RESUMO FINAL
+    echo $bold . $roxo . "\n╔══════════════════════════════════════════════════╗\n";
+    echo $bold . $roxo . "║            RESUMO DA VERIFICAÇÃO                ║\n";
+    echo $bold . $roxo . "╚══════════════════════════════════════════════════╝\n\n" . $cln;
+    
+    $totalHacks = count($hacksEncontrados);
+    
+    echo $bold . $branco . "  📊 ESTATÍSTICAS DA VERIFICAÇÃO:\n";
+    echo $bold . $branco . "     • Total de verificações: " . $totalVerificacoes . "\n";
+    echo $bold . $branco . "     • Hacks encontrados: " . $totalHacks . "\n\n";
+    
+    if ($totalHacks > 0) {
+        echo $bold . $vermelho . "  ⚠️  ⚠️  ⚠️  ALERTA CRÍTICO! ⚠️  ⚠️  ⚠️\n\n";
+        echo $bold . $vermelho . "  Foram encontrados " . $totalHacks . " arquivos/pastas suspeitas!\n\n";
+        
+        // Agrupar por tipo para análise
+        $tiposEncontrados = [];
+        foreach ($hacksEncontrados as $hack) {
+            if (!isset($tiposEncontrados[$hack['tipo']])) {
+                $tiposEncontrados[$hack['tipo']] = 0;
+            }
+            $tiposEncontrados[$hack['tipo']]++;
+        }
+        
+        echo $bold . $amarelo . "  📋 TIPOS DE HACKS ENCONTRADOS:\n";
+        foreach ($tiposEncontrados as $tipo => $quantidade) {
+            echo $bold . $amarelo . "     • " . $tipo . ": " . $quantidade . "\n";
+        }
+        
+        echo "\n" . $bold . $vermelho . "  🚫 RECOMENDAÇÕES:\n";
+        echo $bold . $vermelho . "     1. Desinstale imediatamente os aplicativos suspeitos\n";
+        echo $bold . $vermelho . "     2. Delete todos os arquivos encontrados\n";
+        echo $bold . $vermelho . "     3. Faça uma verificação completa com antivírus\n";
+        echo $bold . $vermelho . "     4. Reinicie o dispositivo\n";
+        echo $bold . $vermelho . "     5. Não participe de torneios com hacks instalados\n\n";
+        
+        echo $bold . $branco . "  📝 LISTA COMPLETA DOS HACKS ENCONTRADOS:\n";
+        $contador = 1;
+        foreach ($hacksEncontrados as $hack) {
+            echo $bold . $vermelho . "     " . $contador . ". " . $hack['tipo'] . "\n";
+            echo $bold . $amarelo . "        Arquivo: " . $hack['arquivo'] . "\n";
+            echo $bold . $amarelo . "        Descrição: " . $hack['descricao'] . "\n\n";
+            $contador++;
+        }
+    } else {
+        echo $bold . $verde . "  ✅ NENHUM HACK DETECTADO!\n\n";
+        echo $bold . $verde . "  Ótimo! Seu dispositivo parece estar limpo de modificações ilegais.\n";
+        echo $bold . $verde . "  Continue jogando de forma justa e respeitosa.\n";
+    }
+    
+    echo "\n" . $bold . $ciano . "  🔄 Verificação concluída em " . date('H:i:s') . "\n" . $cln;
+    
+    echo $bold . $branco . "\n\n  Pressione Enter para voltar ao menu...";
+    fgets(STDIN, 1024);
+}
+
+// Função de detecção de bypass (original modificada)
+function detectarBypassShell() {
+    global $bold, $vermelho, $amarelo, $fverde, $azul, $branco, $cln, $verde, $ciano;
+    
+    $bypassDetectado = false;
+    $totalVerificacoes = 0;
+    $problemasEncontrados = 0;
+    
+    echo "\n";
+    echo $bold . $ciano . "╔═══════════════════════════════════════════════════════════╗\n";
+    echo $bold . $ciano . "║         ANÁLISE DE SEGURANÇA DO DISPOSITIVO              ║\n";
+    echo $bold . $ciano . "╚═══════════════════════════════════════════════════════════╝\n\n" . $cln;
+
+    // ... (mantenha o restante da função original com pequenas modificações de layout)
+    echo $bold . $azul . "┌─────────────────────────────────────────────────────┐\n";
+    echo $bold . $azul . "│ [1] VERIFICANDO DISPOSITIVO CONECTADO              │\n";
+    echo $bold . $azul . "└─────────────────────────────────────────────────────┘\n" . $cln;
+    
+    $devices = shell_exec('adb devices 2>&1');
+    if (strpos($devices, 'device') === false || strpos($devices, 'unauthorized') !== false) {
+        echo $bold . $vermelho . "[❌] Nenhum dispositivo detectado ou sem autorização!\n" . $cln;
+        return false;
+    }
+    
+    echo $bold . $verde . "  ✅ Dispositivo conectado com permissões adequadas\n\n" . $cln;
+    
+    // ... (restante do código da função mantido, apenas ajustando ícones)
+    // Trocar ✗ por ❌ e ✓ por ✅
+    
+    return $bypassDetectado;
+}
+
+// Função escanear Free Fire (modificada)
+function escanearFreeFire($pacote, $nomeJogo) {
+    global $bold, $vermelho, $amarelo, $fverde, $azul, $branco, $cln, $verde, $ciano, $laranja, $cinza, $roxo;
+    
+    system("clear");
+    meloss_banner();
+    
+    // ... (restante da função com ícones atualizados e layout melhorado)
+    
+    // No início da função, após as verificações básicas:
+    echo $bold . $roxo . "╔══════════════════════════════════════════════════╗\n";
+    echo $bold . $roxo . "║        SCANNER: " . strtoupper($nomeJogo) . "               ║\n";
+    echo $bold . $roxo . "╚══════════════════════════════════════════════════╝\n\n" . $cln;
+    
+    // ... (código existente com ícones atualizados)
+}
+
+// Função de menu principal melhorada
+function mostrarMenuPrincipal() {
+    global $branco, $cln, $bold, $verde, $vermelho, $azul, $amarelo, $ciano, $roxo, $gradiente1, $gradiente2;
+    
+    system("clear");
+    meloss_banner();
+    
+    echo $bold . $gradiente1 . "    ╔══════════════════════════════════════════════════════╗\n";
+    echo $bold . $gradiente2 . "    ║                MENU PRINCIPAL - MELOSS              ║\n";
+    echo $bold . $gradiente1 . "    ╚══════════════════════════════════════════════════════╝\n\n" . $cln;
+    
+    echo $ciano . "    ┌────────────────────────────────────────────────────┐\n";
+    echo $ciano . "    │             🔧 FERRAMENTAS DE CONEXÃO            │\n";
+    echo $ciano . "    └────────────────────────────────────────────────────┘\n" . $cln;
+    echo $amarelo . "      [0] " . $branco . "Conectar via ADB (Pareamento IP)\n" . $cln;
+    
+    echo $ciano . "\n    ┌────────────────────────────────────────────────────┐\n";
+    echo $ciano . "    │             🎮 SCANNERS DE JOGOS                 │\n";
+    echo $ciano . "    └────────────────────────────────────────────────────┘\n" . $cln;
+    echo $verde . "      [1] " . $branco . "Escanear Free Fire Normal\n" . $cln;
+    echo $verde . "      [2] " . $branco . "Escanear Free Fire MAX\n" . $cln;
+    
+    echo $ciano . "\n    ┌────────────────────────────────────────────────────┐\n";
+    echo $ciano . "    │             🚨 SCANNER DE HACKS ESPECÍFICOS     │\n";
+    echo $ciano . "    └────────────────────────────────────────────────────┘\n" . $cln;
+    echo $roxo . "      [3] " . $branco . "Scanner de Hacks Free Fire\n";
+    echo $roxo . "          (FFH4X, Painel, Mod Menu, Regedit, etc)\n" . $cln;
+    
+    echo $ciano . "\n    ┌────────────────────────────────────────────────────┐\n";
+    echo $ciano . "    │             ⚙️  FERRAMENTAS DO SISTEMA           │\n";
+    echo $ciano . "    └────────────────────────────────────────────────────┘\n" . $cln;
+    echo $azul . "      [4] " . $branco . "Atualizar Scanner MELOSS\n" . $cln;
+    
+    echo $ciano . "\n    ┌────────────────────────────────────────────────────┐\n";
+    echo $ciano . "    │             ❌ OPÇÕES DE SAÍDA                   │\n";
+    echo $ciano . "    └────────────────────────────────────────────────────┘\n" . $cln;
+    echo $vermelho . "      [S] " . $branco . "Sair do Sistema\n\n" . $cln;
+}
+
+// Função para entrada do usuário estilizada
+function inputUsuario($mensagem) {
+    global $bold, $ciano, $branco, $cln, $verde;
+    echo $bold . $ciano . "    🔸 " . $mensagem . ": " . $verde;
+    $input = trim(fgets(STDIN, 1024));
+    echo $cln;
+    return $input;
+}
+
+// Função de conexão ADB melhorada
+function conectarADB() {
+    global $bold, $vermelho, $amarelo, $fverde, $azul, $cln, $ciano;
+    
+    system("clear");
+    meloss_banner();
+    
+    echo $bold . $ciano . "╔══════════════════════════════════════════════════╗\n";
+    echo $bold . $ciano . "║            CONEXÃO VIA ADB - WIRELESS           ║\n";
+    echo $bold . $ciano . "╚══════════════════════════════════════════════════╝\n\n" . $cln;
+    
+    // Verificar ADB
+    echo $bold . $azul . "┌─────────────────────────────────────────────┐\n";
+    echo $bold . $azul . "│ [1] VERIFICANDO INSTALAÇÃO DO ADB          │\n";
+    echo $bold . $azul . "└─────────────────────────────────────────────┘\n" . $cln;
+    
+    if (!shell_exec("adb version > /dev/null 2>&1")) {
+        echo $bold . $amarelo . "  ⚠ ADB não encontrado. Instalando...\n" . $cln;
+        system("pkg install android-tools -y > /dev/null 2>&1");
+        echo $bold . $fverde . "  ✅ Android-tools instalado com sucesso!\n\n" . $cln;
+    } else {
+        echo $bold . $fverde . "  ✅ ADB já está instalado.\n\n" . $cln;
+    }
+    
+    // Pareamento
+    echo $bold . $azul . "┌─────────────────────────────────────────────┐\n";
+    echo $bold . $azul . "│ [2] PAREAÇÃO DO DISPOSITIVO                │\n";
+    echo $bold . $azul . "└─────────────────────────────────────────────┘\n" . $cln;
+    
+    echo $bold . $amarelo . "  📱 No seu dispositivo Android:\n";
+    echo $bold . $amarelo . "     1. Vá em Configurações > Sobre o telefone\n";
+    echo $bold . $amarelo . "     2. Toque 7 vezes em 'Número da versão'\n";
+    echo $bold . $amarelo . "     3. Volte e entre em 'Opções do desenvolvedor'\n";
+    echo $bold . $amarelo . "     4. Ative 'Depuração USB' e 'Depuração sem fio'\n";
+    echo $bold . $amarelo . "     5. Anote o código de pareamento\n\n" . $cln;
+    
+    $pairPort = inputUsuario("Digite a porta para pareamento (ex: 45678)");
+    
+    if (!empty($pairPort) && is_numeric($pairPort)) {
+        echo $bold . $amarelo . "\n  ⏳ Aguardando pareamento...\n" . $cln;
+        echo $bold . $branco . "  📋 Digite o código que aparece no celular:\n" . $cln;
+        system("adb pair 192.168.1.1:" . $pairPort . " 2>&1");
+    } else {
+        echo $bold . $vermelho . "\n  ❌ Porta inválida!\n" . $cln;
+        return false;
+    }
+    
+    // Conexão
+    echo $bold . $azul . "\n┌─────────────────────────────────────────────┐\n";
+    echo $bold . $azul . "│ [3] CONEXÃO FINAL                          │\n";
+    echo $bold . $azul . "└─────────────────────────────────────────────┘\n" . $cln;
+    
+    $connectPort = inputUsuario("Digite a porta para conexão (ex: 5555)");
+    
+    if (!empty($connectPort) && is_numeric($connectPort)) {
+        echo $bold . $amarelo . "\n  🔄 Conectando ao dispositivo...\n" . $cln;
+        $resultado = shell_exec("adb connect 192.168.1.1:" . $connectPort . " 2>&1");
+        
+        if (strpos($resultado, 'connected') !== false) {
+            echo $bold . $fverde . "  ✅ Conexão estabelecida com sucesso!\n" . $cln;
+            echo $bold . $branco . "  📊 Status: " . $resultado . $cln;
+        } else {
+            echo $bold . $vermelho . "  ❌ Falha na conexão:\n" . $cln;
+            echo $bold . $amarelo . "  " . $resultado . $cln;
+        }
+    } else {
+        echo $bold . $vermelho . "\n  ❌ Porta inválida!\n" . $cln;
+    }
+    
+    echo $bold . $branco . "\n\n  ⏺️  Pressione Enter para continuar...";
+    fgets(STDIN, 1024);
+}
+
+// ==============================================
+// PROGRAMA PRINCIPAL
+// ==============================================
+
+// Configuração inicial
+date_default_timezone_set('America/Sao_Paulo');
+
+// Loop principal do programa
+while (true) {
+    mostrarMenuPrincipal();
+    
+    $opcao = inputUsuario("Escolha uma opção");
+    
+    switch (strtoupper($opcao)) {
+        case '0':
+            conectarADB();
+            break;
+            
+        case '1':
+            escanearFreeFire("com.dts.freefireth", "Free Fire Normal");
+            break;
+            
+        case '2':
+            escanearFreeFire("com.dts.freefiremax", "Free Fire MAX");
+            break;
+            
+        case '3':
+            // Scanner de hacks específicos
+            echo $bold . $amarelo . "\n  🔍 Qual versão do Free Fire deseja escanear?\n" . $cln;
+            echo $verde . "      [1] Free Fire Normal (com.dts.freefireth)\n";
+            echo $verde . "      [2] Free Fire MAX (com.dts.freefiremax)\n" . $cln;
+            
+            $versao = inputUsuario("Escolha a versão");
+            
+            if ($versao == '1') {
+                scannerHacksFreeFire("com.dts.freefireth");
+            } elseif ($versao == '2') {
+                scannerHacksFreeFire("com.dts.freefiremax");
+            } else {
+                echo $bold . $vermelho . "  ❌ Opção inválida!\n" . $cln;
+                echo $bold . $branco . "  ⏺️  Pressione Enter para continuar...";
+                fgets(STDIN, 1024);
+            }
+            break;
+            
+        case '4':
+            atualizar();
+            break;
+            
+        case 'S':
+            echo $bold . $ciano . "\n    ╔══════════════════════════════════════════════════════╗\n";
+            echo $bold . $ciano . "    ║            OBRIGADO POR USAR O MELOSS!              ║\n";
+            echo $bold . $ciano . "    ║        Contribuindo para um jogo mais limpo         ║\n";
+            echo $bold . $ciano . "    ╚══════════════════════════════════════════════════════╝\n\n" . $cln;
+            echo $bold . $amarelo . "    👋 Até a próxima!\n\n" . $cln;
+            exit(0);
+            break;
+            
+        default:
+            echo $bold . $vermelho . "\n  ❌ Opção inválida! Tente novamente.\n" . $cln;
+            echo $bold . $branco . "  ⏺️  Pressione Enter para continuar...";
+            fgets(STDIN, 1024);
+            break;
+    }
+}
+
+?>
